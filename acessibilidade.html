@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personalize tema, tamanho da fonte, contraste e espaçamento do portal Lacrosse Brasil.">
+  <meta name="color-scheme" content="light dark">
+  <title>Acessibilidade | Lacrosse Brasil</title>
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="tema.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <div class="accessibility-bar" role="region" aria-label="Controles de Acessibilidade">
+    <div class="container flex-between">
+      <span>Acessibilidade:</span>
+      <div class="acc-controls">
+        <button type="button" id="font-decrease" aria-label="Diminuir tamanho da fonte">A-</button>
+        <button type="button" id="font-reset" aria-label="Restaurar tamanho da fonte">A</button>
+        <button type="button" id="font-increase" aria-label="Aumentar tamanho da fonte">A+</button>
+        <button type="button" id="theme-toggle" aria-label="Alternar modo claro e escuro">🌙 Modo Escuro</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="container flex-between">
+      <a href="index.html" class="logo" aria-label="Lacrosse Brasil — página inicial">LACROSSE<span>BR</span></a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="main-nav">☰</button>
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html#carrossel">Início</a></li>
+          <li><a href="index.html#pesquisa-abas">Sobre o Esporte</a></li>
+          <li><a href="index.html#posicoes">Posições</a></li>
+          <li><a href="index.html#contato">Contato</a></li>
+          <li><a href="acessibilidade.html" aria-current="page">Acessibilidade</a></li>
+          <li><a href="login.html" class="btn-nav">Área do Atleta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container section" tabindex="-1">
+    <span class="eyebrow">Para todos</span>
+    <h1 class="section-title">Central de Acessibilidade</h1>
+    <p class="section-subtitle">
+      Personalize a aparência do portal <strong>Lacrosse Brasil</strong> de acordo com suas necessidades visuais e de leitura. Todas as preferências são salvas automaticamente para todo o site.
+    </p>
+
+    <section class="acc-panel-grid" aria-label="Configurações de Exibição">
+      <article class="card acc-card">
+        <div class="card-body">
+          <h2>🌓 Tema Visual (Claro / Escuro)</h2>
+          <p>Alterne entre o modo claro e o modo escuro para reduzir o cansaço visual em ambientes com pouca luz. Na primeira visita, seguimos a preferência do seu sistema.</p>
+          <div class="acc-btn-group">
+            <button type="button" id="set-light-mode" class="btn-option" aria-pressed="false">☀️ Modo Claro</button>
+            <button type="button" id="set-dark-mode" class="btn-option" aria-pressed="false">🌙 Modo Escuro</button>
+          </div>
+          <p class="status-text" id="theme-status" aria-live="polite"></p>
+        </div>
+      </article>
+
+      <article class="card acc-card">
+        <div class="card-body">
+          <h2>🔠 Tamanho da Fonte</h2>
+          <p>Ajuste a escala global dos textos sem quebrar o layout responsivo das páginas.</p>
+          <div class="acc-btn-group">
+            <button type="button" id="panel-font-decrease" class="btn-option">A- Diminuir</button>
+            <button type="button" id="panel-font-reset" class="btn-option">A Padrão (100%)</button>
+            <button type="button" id="panel-font-increase" class="btn-option">A+ Aumentar</button>
+          </div>
+          <p class="status-text" id="font-status" aria-live="polite"></p>
+        </div>
+      </article>
+
+      <article class="card acc-card">
+        <div class="card-body">
+          <h2>👁️ Leitura e Contraste</h2>
+          <p>Ative o reforço de contraste e um maior espaçamento entre linhas, letras e palavras para facilitar a leitura.</p>
+          <div class="acc-btn-group">
+            <button type="button" id="toggle-contrast" class="btn-option" aria-pressed="false">⚡ Alto Contraste</button>
+            <button type="button" id="toggle-spacing" class="btn-option" aria-pressed="false">📏 Espaçamento Ampliado</button>
+          </div>
+          <p class="status-text" id="reading-status" aria-live="polite"></p>
+        </div>
+      </article>
+    </section>
+
+    <p style="margin-top:1.5rem"><button type="button" id="reset-all" class="btn-secondary">↺ Restaurar todas as preferências</button></p>
+
+    <section class="section" aria-labelledby="titulo-recursos">
+      <h2 class="section-title" id="titulo-recursos">Recursos e Atalhos de Teclado</h2>
+      <div class="tabs-content acc-info-box">
+        <ul class="acc-checklist">
+          <li><strong>Conformidade WCAG 2.1:</strong> paleta institucional (Verde <code>#1B4332</code> / <code>#34D399</code> e Âmbar <code>#B45309</code> / <code>#FBBF24</code>) pensada para contraste de texto adequado nos dois temas.</li>
+          <li><strong>Indicação não dependente de cor:</strong> erros de formulário e abas ativas combinam cor, borda e ícone descritivo.</li>
+          <li><strong>Navegação por teclado:</strong> use <kbd>Tab</kbd> para percorrer links, botões e campos com foco visível; <kbd>←</kbd> <kbd>→</kbd> trocam slides no carrossel e abas; <kbd>Home</kbd> e <kbd>End</kbd> vão à primeira e à última aba. O link “Pular para o conteúdo” aparece ao pressionar <kbd>Tab</kbd> no início da página.</li>
+          <li><strong>Leitores de tela:</strong> HTML5 semântico com <code>aria-label</code>, <code>aria-selected</code>, <code>role="alert"</code> e texto alternativo nos diagramas.</li>
+          <li><strong>Movimento reduzido:</strong> se o seu sistema pede menos animação, o carrossel não avança sozinho e as transições são desativadas. O carrossel também tem botão de pausa.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container flex-between">
+      <div>
+        <p><strong>Lacrosse Brasil</strong> – Projeto Final de Desenvolvimento de Interfaces (2/2026)</p>
+        <p>Desenvolvido por Luis Eduardo Loureiro Pinho | RA: 22603471</p>
+      </div>
+      <nav class="footer-links" aria-label="Links rápidos">
+        <a href="index.html">Voltar à Página Principal</a>
+        <a href="https://github.com/luiseduardop1nho/portfolioHUB" target="_blank" rel="noopener noreferrer">Repositório no GitHub<span class="sr-only"> (abre em nova aba)</span></a>
+      </nav>
+    </div>
+  </footer>
+
+  <button type="button" class="to-top" id="to-top" aria-label="Voltar ao topo">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>

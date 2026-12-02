@@ -1,0 +1,65 @@
+/* =========================================================
+   LACROSSE BRASIL — TEMA CLARO / ESCURO
+   Carregue ESTE arquivo ANTES de style.css.
+
+   Como funciona (integrado ao js/script.js):
+   • Sem escolha do usuário  → segue o tema do sistema (prefers-color-scheme)
+   • Botão "Modo Escuro"     → script adiciona body.dark-mode
+   • Botão "Modo Claro"      → script adiciona body.light-mode
+   • Escolha salva em localStorage ('lacrossebr-theme')
+   Alto contraste (body.high-contrast, em style.css) sobrepõe os dois.
+   ========================================================= */
+
+/* ---------- MODO CLARO (padrão) ---------- */
+:root,
+body.light-mode {
+  --primary: #1B4332;        /* verde profundo */
+  --primary-soft: #D8F3E4;
+  --secondary: #B45309;      /* âmbar */
+  --bg-body: #F8FAFC;        /* ardósia clara */
+  --bg-card: #FFFFFF;
+  --text-main: #0F172A;      /* ardósia escura */
+  --text-muted: #334155;
+  --border-color: #CBD5E1;
+  --header-text: #FFFFFF;
+  --danger: #B91C1C;
+  --success: #166534;
+  --focus: #1D4ED8;
+  color-scheme: light;
+}
+
+/* ---------- MODO ESCURO — automático pelo sistema ---------- */
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) {
+    --primary: #34D399;
+    --primary-soft: #12372B;
+    --secondary: #FBBF24;
+    --bg-body: #0F172A;
+    --bg-card: #1E293B;
+    --text-main: #F1F5F9;
+    --text-muted: #CBD5E1;
+    --border-color: #334155;
+    --header-text: #0F172A;
+    --danger: #FCA5A5;
+    --success: #86EFAC;
+    --focus: #93C5FD;
+    color-scheme: dark;
+  }
+}
+
+/* ---------- MODO ESCURO — escolhido pelo botão ---------- */
+body.dark-mode {
+  --primary: #34D399;
+  --primary-soft: #12372B;
+  --secondary: #FBBF24;
+  --bg-body: #0F172A;
+  --bg-card: #1E293B;
+  --text-main: #F1F5F9;
+  --text-muted: #CBD5E1;
+  --border-color: #334155;
+  --header-text: #0F172A;
+  --danger: #FCA5A5;
+  --success: #86EFAC;
+  --focus: #93C5FD;
+  color-scheme: dark;
+}
